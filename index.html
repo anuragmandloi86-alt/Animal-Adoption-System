@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawSafe — Street Animal Welfare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+<!-- Floating paws -->
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Paw<span>Safe</span></div>
+  <ul class="nav-links">
+    <li><a href="#report">Report</a></li>
+    <li><a href="#adopt">Adopt</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#awareness">Awareness</a></li>
+  </ul>
+  <button class="btn-primary" onclick="document.getElementById('donate').scrollIntoView({behavior:'smooth'})">Donate Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🐾 Street Animal Welfare Initiative</div>
+    <h1 class="hero-title">Every Stray Deserves a<br><em>Safe Tomorrow</em></h1>
+    <p class="hero-sub">We rescue, rehabilitate, and rehome street dogs, cats & cows — because compassion knows no breed.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('report').scrollIntoView({behavior:'smooth'})">Report an Animal</button>
+      <button class="btn-outline" onclick="document.getElementById('adopt').scrollIntoView({behavior:'smooth'})">Meet Our Animals</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="1240">0</span><span class="stat-lbl">Animals Rescued</span></div>
+      <div class="stat"><span class="stat-num" data-target="380">0</span><span class="stat-lbl">Adoptions</span></div>
+      <div class="stat"><span class="stat-num" data-target="94">0</span><span class="stat-lbl">Volunteers</span></div>
+      <div class="stat"><span class="stat-num" data-target="18">0</span><span class="stat-lbl">Cities Active</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="section-wrap">
+    <div class="report-grid reveal">
+      <div>
+        <span class="section-tag">📍 Quick Report</span>
+        <h2 class="section-title">Spotted a<br>Street Animal?</h2>
+        <p class="section-sub">Help us reach injured or sick animals faster. Your report directly alerts our rescue team.</p>
+
+        <div class="form-group">
+          <label class="form-label">Animal Type</label>
+          <select class="form-select" id="animalType">
+            <option value="">— Select animal —</option>
+            <option>🐕 Dog</option>
+            <option>🐈 Cat</option>
+            <option>🐄 Cow</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Condition Description</label>
+          <textarea class="form-textarea" id="condition" placeholder="Describe injuries, behavior, urgency…"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input class="form-input" id="location" type="text" placeholder="Street / Landmark / Area name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Phone (optional)</label>
+          <input class="form-input" id="phone" type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <button class="btn-primary" onclick="submitReport()" style="width:100%;padding:15px;font-size:1rem;border-radius:12px;">🚨 Submit Emergency Report</button>
+        <div class="success-toast" id="reportToast">✅ Report received! Our team will respond within 30 minutes.</div>
+      </div>
+      <div class="report-visual">
+        <span class="report-icon">🐕‍🦺</span>
+        <h3>24/7 Rescue Team</h3>
+        <p>Our trained volunteers are on call around the clock. Once you report, we dispatch the nearest team immediately.</p>
+        <br>
+        <p style="color:rgba(255,255,255,.4);font-size:.8rem;margin-top:24px;">Average response time</p>
+        <p style="color:var(--amber-light);font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;">28 min</p>
+        <br>
+        <div style="display:flex;justify-content:space-around;margin-top:20px;">
+          <div style="text-align:center">
+            <span style="font-size:2rem">🏥</span>
+            <p style="color:rgba(255,255,255,.6);font-size:.78rem;margin-top:6px;">On-site Vet</p>
+          </div>
+          <div style="text-align:center">
+            <span style="font-size:2rem">🚐</span>
+            <p style="color:rgba(255,255,255,.6);font-size:.78rem;margin-top:6px;">Rescue Van</p>
+          </div>
+          <div style="text-align:center">
+            <span style="font-size:2rem">💊</span>
+            <p style="color:rgba(255,255,255,.6);font-size:.78rem;margin-top:6px;">First Aid</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADOPT -->
+<section id="adopt">
+  <div class="section-wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px;">
+      <span class="section-tag">🐾 Find Your Companion</span>
+      <h2 class="section-title" style="max-width:500px;margin:0 auto;">Animals Ready for<br>a Loving Home</h2>
+    </div>
+    <div class="animals-grid reveal">
+      <!-- Bruno -->
+      <div class="animal-card">
+        <div class="animal-img dog-bg">
+          🐕
+          <span class="animal-badge badge-green">Vaccinated</span>
+        </div>
+        <div class="animal-body">
+          <div class="animal-name">Bruno</div>
+          <div class="animal-meta">
+            <span>🎂 2 years</span>
+            <span>♂ Male</span>
+            <span>🐕 Dog</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--text-mid);margin-bottom:18px;line-height:1.6;">Friendly, vaccinated Labrador mix. Loves walks and cuddles. Great with kids!</p>
+          <div class="animal-actions">
+            <button class="btn-adopt" onclick="showAdopt('Bruno')">Adopt Bruno</button>
+            <button class="btn-save">🤍</button>
+          </div>
+        </div>
+      </div>
+      <!-- Meenu -->
+      <div class="animal-card">
+        <div class="animal-img cat-bg">
+          🐈
+          <span class="animal-badge badge-amber">Foster Needed</span>
+        </div>
+        <div class="animal-body">
+          <div class="animal-name">Meenu</div>
+          <div class="animal-meta">
+            <span>🎂 1 year</span>
+            <span>♀ Female</span>
+            <span>🐈 Cat</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--text-mid);margin-bottom:18px;line-height:1.6;">Gentle tabby cat recovering from a road injury. Needs a quiet, loving foster home.</p>
+          <div class="animal-actions">
+            <button class="btn-adopt" onclick="showAdopt('Meenu')">Foster Meenu</button>
+            <button class="btn-save">🤍</button>
+          </div>
+        </div>
+      </div>
+      <!-- Golu -->
+      <div class="animal-card">
+        <div class="animal-img pup-bg">
+          🐶
+          <span class="animal-badge badge-blue">Pup — 4mo</span>
+        </div>
+        <div class="animal-body">
+          <div class="animal-name">Golu</div>
+          <div class="animal-meta">
+            <span>🎂 4 months</span>
+            <span>♂ Male</span>
+            <span>🐕 Puppy</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--text-mid);margin-bottom:18px;line-height:1.6;">Tiny indie pup rescued from a drain. Playful, dewormed, and looking for his forever family.</p>
+          <div class="animal-actions">
+            <button class="btn-adopt" onclick="showAdopt('Golu')">Adopt Golu</button>
+            <button class="btn-save">🤍</button>
+          </div>
+        </div>
+      </div>
+      <!-- Rani -->
+      <div class="animal-card">
+        <div class="animal-img cow-bg">
+          🐄
+          <span class="animal-badge badge-pink">Needs Care</span>
+        </div>
+        <div class="animal-body">
+          <div class="animal-name">Rani</div>
+          <div class="animal-meta">
+            <span>🎂 5 years</span>
+            <span>♀ Female</span>
+            <span>🐄 Cow</span>
+          </div>
+          <p style="font-size:.87rem;color:var(--text-mid);margin-bottom:18px;line-height:1.6;">Rescued from a busy highway. Recovering well. Needs a gaushala or farm with space.</p>
+          <div class="animal-actions">
+            <button class="btn-adopt" onclick="showAdopt('Rani')">Sponsor Rani</button>
+            <button class="btn-save">🤍</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="section-wrap">
+    <div class="vol-grid">
+      <div class="reveal">
+        <span class="section-tag">🤝 Join the Mission</span>
+        <h2 class="section-title">Become a<br>Volunteer</h2>
+        <p class="section-sub">No special skills needed — just love for animals and a willingness to help.</p>
+
+        <div class="role-pills" id="rolePills">
+          <div class="role-pill active" onclick="selectRole(this,'Rescue & Transport')">🚐 Rescue</div>
+          <div class="role-pill" onclick="selectRole(this,'Feeding Drive')">🍲 Feeding</div>
+          <div class="role-pill" onclick="selectRole(this,'Vet Assist')">🩺 Vet Assist</div>
+          <div class="role-pill" onclick="selectRole(this,'Social Media')">📱 Awareness</div>
+          <div class="role-pill" onclick="selectRole(this,'Fundraising')">💰 Fundraising</div>
+        </div>
+
+        <div class="vol-form">
+          <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" id="volName" type="text" placeholder="Full name"></div>
+          <div class="form-group"><label class="form-label">City</label><input class="form-input" id="volCity" type="text" placeholder="Your city"></div>
+          <div class="form-group"><label class="form-label">Preferred Role</label><input class="form-input" id="volRole" type="text" placeholder="Auto-filled from above"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="volEmail" type="email" placeholder="you@example.com"></div>
+          <button class="btn-primary" onclick="joinVolunteer()" style="width:100%;padding:15px;font-size:1rem;border-radius:12px;">🌟 Join as Volunteer</button>
+          <div class="success-toast" id="volToast">🎉 Welcome aboard! We'll email your first assignment soon.</div>
+        </div>
+      </div>
+      <div class="vol-benefits reveal">
+        <div class="benefit">
+          <span class="benefit-icon">🏅</span>
+          <div><h4>Recognition & Certificates</h4><p>Earn official volunteer certificates and recognition in our community newsletter each month.</p></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">🌐</span>
+          <div><h4>Pan-India Network</h4><p>Connect with 94+ volunteers across 18 cities. Share experiences, tips, and resources.</p></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">📚</span>
+          <div><h4>Free Training</h4><p>Get trained by certified animal welfare experts in first aid, handling, and rescue techniques.</p></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon">❤️</span>
+          <div><h4>Make Real Impact</h4><p>Every hour you give directly saves lives. See the difference you make with real-time impact reports.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="section-wrap">
+    <div class="donate-grid">
+      <div class="reveal">
+        <span class="section-tag">💛 Fund the Mission</span>
+        <h2 class="section-title">Your ₹100 Can<br>Feed 5 Animals</h2>
+        <p class="section-sub">Every rupee goes directly toward food, medicine, surgeries, and shelter for street animals.</p>
+
+        <div class="amounts" id="amountBtns">
+          <button class="amount-btn active" onclick="selectAmount(this,'100')">₹100<span class="amount-sub">Feeds 5</span></button>
+          <button class="amount-btn" onclick="selectAmount(this,'250')">₹250<span class="amount-sub">Vaccine</span></button>
+          <button class="amount-btn" onclick="selectAmount(this,'500')">₹500<span class="amount-sub">First Aid</span></button>
+          <button class="amount-btn" onclick="selectAmount(this,'1000')">₹1K<span class="amount-sub">Surgery</span></button>
+          <button class="amount-btn" onclick="selectAmount(this,'2500')">₹2.5K<span class="amount-sub">Shelter</span></button>
+          <button class="amount-btn" onclick="selectAmount(this,'custom')">Custom<span class="amount-sub">You decide</span></button>
+        </div>
+
+        <div class="form-group" id="customInput" style="display:none">
+          <label class="form-label">Enter Amount (₹)</label>
+          <input class="form-input" id="customAmt" type="number" placeholder="e.g. 750">
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Monthly Goal Progress</span><span>₹68,000 / ₹1,00,000</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <button class="btn-primary" onclick="donate()" style="width:100%;padding:15px;font-size:1rem;border-radius:12px;margin-top:10px;">💛 Donate Securely</button>
+        <div class="success-toast" id="donateToast">🙏 Thank you! Your donation is making a real difference.</div>
+
+        <ul class="impact-list">
+          <li>₹100 feeds 5 animals for one day</li>
+          <li>₹250 covers one full vaccination</li>
+          <li>₹1,000 funds an emergency surgery</li>
+          <li>₹2,500 builds shelter for 10 animals</li>
+        </ul>
+      </div>
+      <div class="donate-visual reveal">
+        <span class="big-emoji">🐾</span>
+        <h3>Animals Fed This Month</h3>
+        <p>Thanks to generous donors like you, we've provided over 12,000 meals to street animals this month alone.</p>
+        <div class="donate-meter">
+          <div class="meter-row"><span class="meter-label">Animals Fed</span><span class="meter-val">12,400+</span></div>
+          <div class="meter-row"><span class="meter-label">Treatments Done</span><span class="meter-val">340</span></div>
+          <div class="meter-row"><span class="meter-label">Surgeries Funded</span><span class="meter-val">47</span></div>
+          <div class="meter-row" style="margin-bottom:0"><span class="meter-label">Shelters Maintained</span><span class="meter-val">8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARENESS -->
+<section id="awareness">
+  <div class="section-wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px;">
+      <span class="section-tag">📚 Did You Know?</span>
+      <h2 class="section-title">How to Help Street Animals<br>the Right Way</h2>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h4>💧 Water in Summer</h4>
+        <p>Always keep a bowl of fresh water outside your home or shop. Street animals face severe dehydration in peak summer — this small act saves lives.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h4>🚫 Don't Relocate Animals</h4>
+        <p>Moving street animals to unknown areas is illegal and stressful. It can cause injury and disorientation. Call an NGO instead of relocating them yourself.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h4>📞 Contact NGOs First</h4>
+        <p>Handling injured animals without training can injure both of you. Always contact a trained rescue team for help with wounded or sick street animals.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h4>🌙 Drive Carefully at Night</h4>
+        <p>Most street animal accidents happen at night. Slow down in residential areas and honk gently before turning — animals often sleep near warm roads.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h4>💉 Support Sterilization</h4>
+        <p>Sterilization humanely controls the street animal population. Support ABC (Animal Birth Control) programs in your area by donating or spreading awareness.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h4>🍗 Feed Safely</h4>
+        <p>Feed animals away from traffic. Avoid spicy, fried, or processed food. Cooked rice, roti, boiled eggs, and dog biscuits are safe and nutritious options.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">PawSafe 🐾</div>
+      <p>Dedicated to rescuing, rehabilitating and rehoming street animals across India. Every paw counts.</p>
+      <div class="social-links">
+        <a class="social-btn" href="#">🐦</a>
+        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#report">Report an Animal</a></li>
+        <li><a href="#adopt">Adopt / Foster</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#awareness">Awareness</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">📧 help@pawsafe.in</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">📍 Indore, MP, India</a></li>
+        <li><a href="#">🕐 24/7 Rescue Helpline</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PawSafe — Street Animal Welfare Initiative. Built with ❤️ for every paw on the street.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:40px;max-width:420px;width:90%;text-align:center;position:relative;">
+    <button onclick="closeModal()" style="position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#888;">✕</button>
+    <div style="font-size:4rem;margin-bottom:16px;" id="modalEmoji">🐕</div>
+    <h3 id="modalTitle" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--green-deep);margin-bottom:10px;"></h3>
+    <p id="modalBody" style="color:var(--text-mid);font-size:.9rem;line-height:1.7;margin-bottom:24px;"></p>
+    <input type="text" class="form-input" placeholder="Your Name" style="margin-bottom:10px;">
+    <input type="tel" class="form-input" placeholder="Phone Number" style="margin-bottom:20px;">
+    <button class="btn-primary" onclick="confirmAdopt()" style="width:100%;padding:14px;border-radius:12px;font-size:1rem;">Confirm Interest</button>
+    <div id="modalToast" style="display:none;margin-top:14px;background:#e9f5ef;color:var(--green-deep);padding:12px;border-radius:10px;font-size:.88rem;">
+      ✅ We'll contact you within 24 hours to arrange a meet!
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
